@@ -37,9 +37,10 @@
       font-size: var(--clock-size, min(28vw, 76vh));
       letter-spacing: var(--clock-tracking, -0.02em);
       line-height: 1;
-      display: inline-flex;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       align-items: baseline;
-      justify-content: center;
       user-select: none;
       white-space: nowrap;
       text-shadow: none;
@@ -47,7 +48,23 @@
     }
 
     .clock.with-seconds {
+      width: auto;
+      display: inline-flex;
+      justify-content: center;
       font-size: var(--clock-size, min(18vw, 76vh));
+    }
+
+    .clock .group {
+      display: inline-flex;
+      align-items: baseline;
+    }
+
+    .clock .hours {
+      justify-self: end;
+    }
+
+    .clock .minutes {
+      justify-self: start;
     }
 
     .clock .digit {
@@ -55,32 +72,47 @@
     }
 
     .clock .colon {
+      justify-self: center;
       display: inline-block;
       margin: 0 -0.03em;
       transform: translateY(-0.11em);
-      transition: opacity 0.12s linear;
+      will-change: filter;
     }
 
-    .clock.blink .colon.dim {
-      opacity: 0;
+    .clock.pulse .colon {
+      animation: colon-breathe var(--pulse-duration, 4.5s) ease-in-out infinite;
+    }
+
+    @keyframes colon-breathe {
+      0%, 100% {
+        filter: brightness(1);
+      }
+      50% {
+        filter: brightness(0.58);
+      }
     }
   </style>
 </head>
 <body>
-  <div id="clock" class="clock" aria-label="Московское время"></div>
+  <div id="clock" class="clock pulse" aria-label="Московское время"></div>
 
   <script>
     (function () {
       const params = new URLSearchParams(window.location.search);
       const showSeconds = params.get('seconds') === '1';
-      const blinkColon = params.get('blink') === '1';
+      const rawPulse = params.get('pulse');
       const rawColor = params.get('color');
       const rawSize = params.get('size');
       const rawTracking = params.get('tracking');
 
       const clockEl = document.getElementById('clock');
       if (showSeconds) clockEl.classList.add('with-seconds');
-      if (blinkColon) clockEl.classList.add('blink');
+
+      if (rawPulse === '0') {
+        clockEl.classList.remove('pulse');
+      } else if (rawPulse && /^\d+(\.\d+)?$/.test(rawPulse)) {
+        clockEl.style.setProperty('--pulse-duration', rawPulse + 's');
+      }
 
       if (rawColor && /^[0-9a-fA-F]{3,8}$/.test(rawColor.replace(/^#/, ''))) {
         const hex = rawColor.startsWith('#') ? rawColor : '#' + rawColor;
@@ -95,25 +127,42 @@
         clockEl.style.setProperty('--clock-tracking', rawTracking + 'em');
       }
 
-      const slots = showSeconds
-        ? ['h1', 'h2', 'c1', 'm1', 'm2', 'c2', 's1', 's2']
-        : ['h1', 'h2', 'c1', 'm1', 'm2'];
+      function makeSpan(cls, text) {
+        const s = document.createElement('span');
+        s.className = cls;
+        s.textContent = text;
+        return s;
+      }
 
       const els = {};
-      const colons = [];
 
-      for (const key of slots) {
-        const span = document.createElement('span');
-        if (key.startsWith('c')) {
-          span.className = 'colon';
-          span.textContent = ':';
-          colons.push(span);
-        } else {
-          span.className = 'digit';
-          span.textContent = '0';
-        }
-        clockEl.appendChild(span);
-        els[key] = span;
+      if (!showSeconds) {
+        // 3-column grid (1fr auto 1fr): colon is always locked to exact horizontal center
+        const hoursGroup = document.createElement('span');
+        hoursGroup.className = 'group hours';
+        els.h1 = makeSpan('digit', '0');
+        els.h2 = makeSpan('digit', '0');
+        hoursGroup.append(els.h1, els.h2);
+
+        const c1 = makeSpan('colon', ':');
+
+        const minutesGroup = document.createElement('span');
+        minutesGroup.className = 'group minutes';
+        els.m1 = makeSpan('digit', '0');
+        els.m2 = makeSpan('digit', '0');
+        minutesGroup.append(els.m1, els.m2);
+
+        clockEl.append(hoursGroup, c1, minutesGroup);
+      } else {
+        els.h1 = makeSpan('digit', '0');
+        els.h2 = makeSpan('digit', '0');
+        const c1 = makeSpan('colon', ':');
+        els.m1 = makeSpan('digit', '0');
+        els.m2 = makeSpan('digit', '0');
+        const c2 = makeSpan('colon', ':');
+        els.s1 = makeSpan('digit', '0');
+        els.s2 = makeSpan('digit', '0');
+        clockEl.append(els.h1, els.h2, c1, els.m1, els.m2, c2, els.s1, els.s2);
       }
 
       const mskFormatter = new Intl.DateTimeFormat('en-GB', {
@@ -180,13 +229,6 @@
         if (showSeconds) {
           els.s1.textContent = s[0];
           els.s2.textContent = s[1];
-        }
-
-        if (blinkColon) {
-          const dim = (parseInt(s, 10) % 2) === 1;
-          for (const c of colons) {
-            c.classList.toggle('dim', dim);
-          }
         }
 
         const delay = 1000 - ((now % 1000) + 1000) % 1000 + 15;
