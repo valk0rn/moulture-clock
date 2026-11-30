@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moulture — Moscow Clock (OBS)</title>
+  <style>
+    @font-face {
+      font-family: 'PilarClock';
+      src: url('data:font/woff2;base64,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') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: block;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .clock {
+      font-family: 'PilarClock', sans-serif;
+      color: var(--clock-color, #9b8eff);
+      font-size: var(--clock-size, min(28vw, 76vh));
+      letter-spacing: var(--clock-tracking, -0.02em);
+      line-height: 1;
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: center;
+      user-select: none;
+      white-space: nowrap;
+      text-shadow: none;
+      filter: none;
+    }
+
+    .clock.with-seconds {
+      font-size: var(--clock-size, min(18vw, 76vh));
+    }
+
+    .clock .digit {
+      display: inline-block;
+    }
+
+    .clock .colon {
+      display: inline-block;
+      margin: 0 -0.03em;
+      transform: translateY(-0.11em);
+      transition: opacity 0.12s linear;
+    }
+
+    .clock.blink .colon.dim {
+      opacity: 0;
+    }
+  </style>
+</head>
+<body>
+  <div id="clock" class="clock" aria-label="Московское время"></div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const showSeconds = params.get('seconds') === '1';
+      const blinkColon = params.get('blink') === '1';
+      const rawColor = params.get('color');
+      const rawSize = params.get('size');
+      const rawTracking = params.get('tracking');
+
+      const clockEl = document.getElementById('clock');
+      if (showSeconds) clockEl.classList.add('with-seconds');
+      if (blinkColon) clockEl.classList.add('blink');
+
+      if (rawColor && /^[0-9a-fA-F]{3,8}$/.test(rawColor.replace(/^#/, ''))) {
+        const hex = rawColor.startsWith('#') ? rawColor : '#' + rawColor;
+        clockEl.style.setProperty('--clock-color', hex);
+      }
+
+      if (rawSize && /^\d+(\.\d+)?$/.test(rawSize)) {
+        clockEl.style.setProperty('--clock-size', rawSize + 'px');
+      }
+
+      if (rawTracking && /^-?\d+(\.\d+)?$/.test(rawTracking)) {
+        clockEl.style.setProperty('--clock-tracking', rawTracking + 'em');
+      }
+
+      const slots = showSeconds
+        ? ['h1', 'h2', 'c1', 'm1', 'm2', 'c2', 's1', 's2']
+        : ['h1', 'h2', 'c1', 'm1', 'm2'];
+
+      const els = {};
+      const colons = [];
+
+      for (const key of slots) {
+        const span = document.createElement('span');
+        if (key.startsWith('c')) {
+          span.className = 'colon';
+          span.textContent = ':';
+          colons.push(span);
+        } else {
+          span.className = 'digit';
+          span.textContent = '0';
+        }
+        clockEl.appendChild(span);
+        els[key] = span;
+      }
+
+      const mskFormatter = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Europe/Moscow',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hourCycle: 'h23'
+      });
+
+      let timeOffsetMs = 0;
+
+      async function syncNetworkTime() {
+        const endpoints = [
+          async () => {
+            const t0 = Date.now();
+            const res = await fetch('https://timeapi.io/api/time/current/zone?timeZone=Europe/Moscow', { cache: 'no-store' });
+            if (!res.ok) throw new Error('timeapi error');
+            const data = await res.json();
+            const t1 = Date.now();
+            const rtt = t1 - t0;
+            const serverMs = Date.parse(data.dateTime + '+03:00');
+            if (Number.isNaN(serverMs)) throw new Error('invalid date');
+            return serverMs + rtt / 2 - t1;
+          },
+          async () => {
+            const t0 = Date.now();
+            const res = await fetch('https://worldtimeapi.org/api/timezone/Europe/Moscow', { cache: 'no-store' });
+            if (!res.ok) throw new Error('worldtimeapi error');
+            const data = await res.json();
+            const t1 = Date.now();
+            const rtt = t1 - t0;
+            const serverMs = Date.parse(data.utc_datetime);
+            if (Number.isNaN(serverMs)) throw new Error('invalid date');
+            return serverMs + rtt / 2 - t1;
+          }
+        ];
+
+        for (const fn of endpoints) {
+          try {
+            const offset = await fn();
+            if (Number.isFinite(offset)) {
+              timeOffsetMs = offset;
+              return;
+            }
+          } catch (_) {}
+        }
+      }
+
+      function render() {
+        const now = Date.now() + timeOffsetMs;
+        const parts = mskFormatter.formatToParts(new Date(now));
+        let h = '00', m = '00', s = '00';
+        for (const p of parts) {
+          if (p.type === 'hour') h = p.value;
+          else if (p.type === 'minute') m = p.value;
+          else if (p.type === 'second') s = p.value;
+        }
+
+        els.h1.textContent = h[0];
+        els.h2.textContent = h[1];
+        els.m1.textContent = m[0];
+        els.m2.textContent = m[1];
+        if (showSeconds) {
+          els.s1.textContent = s[0];
+          els.s2.textContent = s[1];
+        }
+
+        if (blinkColon) {
+          const dim = (parseInt(s, 10) % 2) === 1;
+          for (const c of colons) {
+            c.classList.toggle('dim', dim);
+          }
+        }
+
+        const delay = 1000 - ((now % 1000) + 1000) % 1000 + 15;
+        setTimeout(render, delay);
+      }
+
+      render();
+      syncNetworkTime();
+      setInterval(syncNetworkTime, 30 * 60 * 1000);
+    })();
+  </script>
+</body>
+</html>
