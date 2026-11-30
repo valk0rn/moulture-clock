@@ -34,7 +34,7 @@
     .clock {
       font-family: 'PilarClock', sans-serif;
       color: var(--clock-color, #9b8eff);
-      font-size: var(--clock-size, min(28vw, 76vh));
+      font-size: var(--clock-size, min(14vw, 38vh));
       letter-spacing: var(--clock-tracking, -0.02em);
       line-height: 1;
       width: 100%;
@@ -51,7 +51,7 @@
       width: auto;
       display: inline-flex;
       justify-content: center;
-      font-size: var(--clock-size, min(18vw, 76vh));
+      font-size: var(--clock-size, min(9vw, 38vh));
     }
 
     .clock .group {
@@ -76,19 +76,19 @@
       display: inline-block;
       margin: 0 -0.03em;
       transform: translateY(-0.11em);
-      will-change: filter;
+      will-change: opacity;
     }
 
     .clock.pulse .colon {
-      animation: colon-breathe var(--pulse-duration, 4.5s) ease-in-out infinite;
+      animation: colon-breathe var(--pulse-duration, 9s) ease-in-out infinite;
     }
 
     @keyframes colon-breathe {
       0%, 100% {
-        filter: brightness(1);
+        opacity: 1;
       }
       50% {
-        filter: brightness(0.58);
+        opacity: 0.15;
       }
     }
   </style>
