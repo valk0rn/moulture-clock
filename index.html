@@ -76,43 +76,23 @@
       display: inline-block;
       margin: 0 -0.03em;
       transform: translateY(-0.11em);
-      will-change: opacity;
     }
 
-    .clock.pulse .colon {
-      animation: colon-breathe var(--pulse-duration, 9s) ease-in-out infinite;
-    }
-
-    @keyframes colon-breathe {
-      0%, 100% {
-        opacity: 1;
-      }
-      50% {
-        opacity: 0.15;
-      }
-    }
   </style>
 </head>
 <body>
-  <div id="clock" class="clock pulse" aria-label="Московское время"></div>
+  <div id="clock" class="clock" aria-label="Московское время"></div>
 
   <script>
     (function () {
       const params = new URLSearchParams(window.location.search);
       const showSeconds = params.get('seconds') === '1';
-      const rawPulse = params.get('pulse');
       const rawColor = params.get('color');
       const rawSize = params.get('size');
       const rawTracking = params.get('tracking');
 
       const clockEl = document.getElementById('clock');
       if (showSeconds) clockEl.classList.add('with-seconds');
-
-      if (rawPulse === '0') {
-        clockEl.classList.remove('pulse');
-      } else if (rawPulse && /^\d+(\.\d+)?$/.test(rawPulse)) {
-        clockEl.style.setProperty('--pulse-duration', rawPulse + 's');
-      }
 
       if (rawColor && /^[0-9a-fA-F]{3,8}$/.test(rawColor.replace(/^#/, ''))) {
         const hex = rawColor.startsWith('#') ? rawColor : '#' + rawColor;
